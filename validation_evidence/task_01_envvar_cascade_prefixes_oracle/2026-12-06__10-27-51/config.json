@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "validation_evidence/task_01_envvar_cascade_prefixes_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks/task_01_envvar_cascade_prefixes"
+        }
+    ]
+}

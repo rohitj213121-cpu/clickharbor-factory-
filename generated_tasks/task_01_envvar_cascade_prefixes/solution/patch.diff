@@ -1,0 +1,30 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2450,6 +2450,7 @@ class Option(Parameter):
+         show_envvar: bool = False,
+         envvar: str | Sequence[str] | None = None,
++        envvar_prefixes: Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+@@ -2465,6 +2466,7 @@ class Option(Parameter):
+         self.show_envvar = show_envvar
+         self.envvar = envvar
++        self.envvar_prefixes = envvar_prefixes
+ 
+     def resolve_envvar_value(self, ctx: Context) -> str | None:
+         rv = super().resolve_envvar_value(ctx)
+@@ -2472,6 +2474,12 @@ class Option(Parameter):
+             return rv
+         if self.envvar is not None:
+             rvs = [self.envvar] if isinstance(self.envvar, str) else list(self.envvar)
++            if self.envvar_prefixes:
++                for prefix in self.envvar_prefixes:
++                    for env in rvs:
++                        val = os.environ.get(f"{prefix}{env}")
++                        if val is not None:
++                            return val
+             for env in rvs:
+                 rv = os.environ.get(env)
+                 if rv is not None:

@@ -1,0 +1,14 @@
+version = "1.0"
+
+[metadata]
+task_id = "task_05_context_execution_timer"
+title = "Context-Scoped Execution Telemetry Metadata"
+repo = "pallets/click"
+base_commit = "cdab890e57a30a9f437b88ce9652f7bfce980c1f"
+license = "BSD-3-Clause"
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 600.0

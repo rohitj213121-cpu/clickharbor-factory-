@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/task_01_envvar_cascade_prefixes"
+    },
+    "trial_name": "task_01_envvar_cascade_prefixes__Fr7Lkkb",
+    "trials_dir": "validation_evidence/task_01_envvar_cascade_prefixes_oracle/2026-12-06__10-27-51",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5c9c0f75-5f26-4671-8fbc-51ddf23a8d2d"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks/task_01_envvar_cascade_prefixes"
+    },
+    "trial_name": "task_01_envvar_cascade_prefixes__2P9wtt2",
+    "trials_dir": "validation_evidence/task_01_envvar_cascade_prefixes_nop/2026-12-06__10-27-03",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ab942e20-5054-43da-9489-e97cca9dbaee"
+}

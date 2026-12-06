@@ -1,0 +1,20 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1050,3 +1050,20 @@ class Tuple(CompositeParamType):
++class JSONObjectParamType(ParamType):
++    name = "json_object"
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> dict[str, t.Any]:
++        if isinstance(value, dict):
++            return value
++        import json
++        try:
++            parsed = json.loads(value)
++        except Exception as exc:
++            self.fail(f"Invalid JSON payload: {exc}", param, ctx)
++        if not isinstance(parsed, dict):
++            self.fail("JSON payload must decode to an object/dictionary.", param, ctx)
++        return parsed
++
++JSON_OBJECT = JSONObjectParamType()

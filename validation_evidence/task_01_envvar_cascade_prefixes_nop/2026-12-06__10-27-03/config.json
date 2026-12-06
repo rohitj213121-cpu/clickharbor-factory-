@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__10-27-03",
+    "jobs_dir": "validation_evidence/task_01_envvar_cascade_prefixes_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/task_01_envvar_cascade_prefixes"
+        }
+    ]
+}

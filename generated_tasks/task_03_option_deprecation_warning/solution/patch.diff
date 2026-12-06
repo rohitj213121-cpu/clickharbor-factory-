@@ -1,0 +1,19 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2452,6 +2452,7 @@ class Option(Parameter):
+         envvar: str | Sequence[str] | None = None,
++        deprecated_msg: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(param_decls, type=type, multiple=multiple, **attrs)
+@@ -2466,6 +2467,7 @@ class Option(Parameter):
+         self.show_envvar = show_envvar
+         self.envvar = envvar
++        self.deprecated_msg = deprecated_msg
+ 
+     def handle_parse_result(self, ctx: Context, opts: Mapping[str, t.Any], args: list[str]) -> tuple[t.Any, list[str]]:
+         value, remaining = super().handle_parse_result(ctx, opts, args)
++        if self.deprecated_msg and self.name and ctx.get_parameter_source(self.name) == ParameterSource.COMMANDLINE:
++            echo(f"DeprecationWarning: {self.deprecated_msg}", err=True)
+         return value, remaining
